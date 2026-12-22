@@ -1,644 +1,627 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #5a5a5a; -webkit-text-stroke: #5a5a5a; background-color: #fffffe}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #5a5a5a; -webkit-text-stroke: #5a5a5a; background-color: #fffffe; min-height: 16.0px}
-    span.s1 {font-kerning: none}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stanley Woodcock — Film &amp; Photography Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --surface: #18181c;
+      --surface-hover: #202026;
+      --text: #f3f3f5;
+      --muted: #9a9aa6;
+      --accent: #e5a93c;
+      --accent-dark: #c98f28;
+      --border: #2a2a31;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    h2.section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin-bottom: 1rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f0f11;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #0f0f11;
+    }
+
+    /* Film Cards */
+    .films-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .film-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.2s;
+    }
+    .film-card:hover { border-color: #3f3f4a; }
+    .film-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .film-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .film-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+    .film-card p { color: #d5d5dd; font-size: 0.97rem; }
+    .roles {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .roles strong { color: var(--text); }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+    .status-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Screenplay Card */
+    .screenplay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      max-width: 760px;
+    }
+    .screenplay-card p { color: #d5d5dd; margin-bottom: 1.2rem; }
+
+    /* Photography Contact Sheet */
+    .photo-actions {
+      margin-bottom: 1.5rem;
+    }
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .photo-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .photo-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #121215;
+    }
+    .frame-meta {
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .frame-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Childhood Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .project-item h3 { font-size: 1.05rem; font-weight: 600; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(24, 24, 28, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lb-close { top: 1.25rem; right: 1.25rem; }
+    .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 3.5rem 0 3rem; }
+      section { padding: 3rem 0; }
+    }
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Stanley Woodcock — Film &amp;amp; Photography Portfolio&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--bg: #0f0f11;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--surface: #18181c;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--surface-hover: #202026;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--text: #f3f3f5;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--muted: #9a9aa6;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--accent: #e5a93c;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--accent-dark: #c98f28;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--border: #2a2a31;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--radius: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; margin: 0; padding: 0; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html { scroll-behavior: smooth; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--bg);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.65;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-font-smoothing: antialiased;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>a { color: var(--accent); text-decoration: none; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>a:hover { text-decoration: underline; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Navigation */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>nav {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: sticky;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>top: 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 100;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(15, 15, 17, 0.92);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(10px);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav-inner {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 1120px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0 auto;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0.9rem 1.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 1rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.02em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand span { color: var(--accent); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav-links {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 1.4rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>list-style: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav-links a {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 500;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: color 0.2s;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav-links a:hover { color: var(--text); text-decoration: none; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Layout */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.container {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 1120px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0 auto;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0 1.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>section {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 4.5rem 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>section:last-of-type { border-bottom: none; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h2.section-title {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 0.6rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: -0.01em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.section-subtitle {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 2rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 680px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Hero */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hero {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 5.5rem 0 4.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.eyebrow {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-block;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.12em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 0.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hero h1 {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(2.2rem, 5vw, 3.6rem);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.1;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: -0.02em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 1.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hero p {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.08rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 650px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 1rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hero-actions {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.85rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 1.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Buttons */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.45rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0.65rem 1.2rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 7px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 600;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--surface);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-decoration: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn:hover {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-decoration: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-primary {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #0f0f11;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-primary:hover {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--accent-dark);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: var(--accent-dark);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #0f0f11;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Film Cards */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.films-grid {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 1.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-card {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--surface);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 1.65rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.85rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: border-color 0.2s;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-card:hover { border-color: #3f3f4a; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-header {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: flex-start;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-num {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.1em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-card h3 {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.35rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 0.15rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.film-card p { color: #d5d5dd; font-size: 0.97rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.roles {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding-top: 0.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-top: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.roles strong { color: var(--text); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card-actions {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.65rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 0.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.status-note {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-style: italic;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Screenplay Card */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.screenplay-card {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--surface);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 1.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 760px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.screenplay-card p { color: #d5d5dd; margin-bottom: 1.2rem; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Photography Contact Sheet */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.photo-actions {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 1.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.contact-sheet {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 1rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.photo-frame {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--surface);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 8px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: transform 0.2s, border-color 0.2s;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.photo-frame:hover {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(-2px);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.photo-frame img {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>aspect-ratio: 4 / 3;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>object-fit: cover;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: block;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #121215;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.frame-meta {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0.5rem 0.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.frame-num {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--accent);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 700;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: ui-monospace, SFMono-Regular, Menlo, monospace;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Childhood Projects */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.projects-grid {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 1rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 1.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.project-item {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--surface);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 1.25rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 0.75rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.project-item h3 { font-size: 1.05rem; font-weight: 600; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Footer */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>footer {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-top: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 2rem 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Lightbox */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lightbox {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0, 0, 0, 0.92);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 1000;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lightbox.open { display: flex; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lightbox img {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 92vw;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-height: 86vh;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>object-fit: contain;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 6px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lb-btn {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(24, 24, 28, 0.88);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 50%;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 44px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 44px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.4rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: border-color 0.2s, color 0.2s;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lb-btn:hover { border-color: var(--accent); color: var(--accent); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lb-close { top: 1.25rem; right: 1.25rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 640px) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.nav-links { display: none; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.hero { padding: 3.5rem 0 3rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>section { padding: 3rem 0; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;nav&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="nav-inner"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a href="#" class="brand"&gt;Stanley &lt;span&gt;Woodcock&lt;/span&gt;&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;ul class="nav-links"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;li&gt;&lt;a href="#films"&gt;Films&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;li&gt;&lt;a href="#screenplay"&gt;Screenplay&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;li&gt;&lt;a href="#photography"&gt;Photography&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;li&gt;&lt;a href="#childhood-projects"&gt;Childhood Projects&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/ul&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;header class="hero"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;span class="eyebrow"&gt;Film &amp;amp; Photography Portfolio&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Stanley Woodcock&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>I’ve always enjoyed storytelling, throughout my childhood I created dozens of comic books</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>and original characters. Since then, I have continued to explore my love for storytelling</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>through film and photography.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>This portfolio has a number of clips of films I have been involved in and a screenplay,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>photography and projects from my childhood.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="hero-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="#films" class="btn btn-primary"&gt;Watch Film Clips&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.imdb.com/name/nm18886965/?ref_=ext_shr_lnk" target="_blank" rel="noopener noreferrer" class="btn"&gt;IMDb Profile ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn"&gt;@Cameraman.Stan ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;main class="container"&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Films Section --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section id="films"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;Films &amp;amp; Clips&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="section-subtitle"&gt;Selected short films, documentary work, and feature film credits.&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="films-grid"&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Film 1 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;article class="film-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="film-header"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="film-num"&gt;Film 01&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;Toby’s Way Home&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Toby’s Way Home is a short film I wrote for fun in my spare time. After showing it to my</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>A-level film teacher, he told me that I should use it for my coursework. It’s a work in</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>progress with improvements to be made, for this portfolio I’ve cut it down to a few jumpcut sequences.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>It’s about a boy and a tortoise who have a very close relationship, but one night Toby the</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tortoise gets stolen by ‘Gadget’ who wants to use Toby’s shell to make products and sell them.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>He must escape and venture home independently to avoid being killed by Gadget.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="roles"&gt;&lt;strong&gt;My roles:&lt;/strong&gt; Writer, director, camera operator, editor, set design&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://drive.google.com/file/d/1UnOr0bX1ZLVJFi6xGzglYMBlhnQaximy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary"&gt;Watch Jumpcut Sequences ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Film 2 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;article class="film-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="film-header"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="film-num"&gt;Film 02&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;The Greene Room&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>The Greene Room is a short film I made with my friend about a boy in detention for shoving</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flowers down the toilet, but his teacher (Mr Greene) has forgotten about his anniversary,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>so he reasons with the boy that he will give him a better grade if he can have some more</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flowers for him to give to his wife.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="roles"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;strong&gt;My roles:&lt;/strong&gt; Director of photography, actor, and I helped to submit it to</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer"&gt;Windsor Film Festival&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>where it was shown a number of times.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://drive.google.com/file/d/1o3gISrYO5OnQqMslqvZQkLpSTZtk--0J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary"&gt;Watch Cut Down ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer" class="btn"&gt;Windsor Film Festival ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Film 3 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;article class="film-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="film-header"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="film-num"&gt;Film 03&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;Clark Catches Ghosts&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Clark Catches Ghosts is a horror feature film about a group of three fame-hungry YouTubers</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>who make fake videos about catching ghosts. When exploring a school at night to film a video</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>they fall out over who gets the most screen time, so they go their separate ways to cool off.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>One of them realises the school is actually haunted, but Clark doesn’t believe him. Clark has</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>to convince him to leave, whilst they think the third friend is lost but is actually possessed</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>and hunting them down.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="roles"&gt;&lt;strong&gt;My roles:&lt;/strong&gt; Actor; I assisted with lighting, planning and creating shotlists.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.imdb.com/title/tt45326085/?ref_=ttfc_ov_bk&amp;googsrc=ai-uk" target="_blank" rel="noopener noreferrer" class="btn btn-primary"&gt;IMDb Overview ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="status-note"&gt;(Link to film currently unavailable)&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Film 4 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;article class="film-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="film-header"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="film-num"&gt;Film 04&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;Blind Spots&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Blind Spots is a documentary funded by the charity ‘Well Windsor’ about mental health in young</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>people, with the aim of teaching older generations what is different and what they don't understand</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>about mental health in young people today. Five people with experiences in poor mental health have</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>volunteered to tell their story anonymously and confidentially, which has been transcribed and given</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>to five directors (including me) to write and create short films with their own creative vision.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;strong&gt;My film:&lt;/strong&gt; I am the director of a film about how a person with poor mental health can</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>go without being noticed, and illustrates how school and home environments can prevent someone from</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>speaking up. It’s set from the perspective of the person and their thoughts, using an internal</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>monologue throughout the entire film, incorporating direct quotes from the transcript.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="roles"&gt;&lt;strong&gt;Status:&lt;/strong&gt; All films are currently still in the planning stage. (Transcript is confidential so can’t be shared.)&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="https://drive.google.com/file/d/1YRXPvVxn6GSyW4MTTp4ey0PI1Vg0Lzd3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary"&gt;Read Blind Spots Monologue (PDF) ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Clip 5 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;article class="film-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="film-header"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="film-num"&gt;Clip 05&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;Stone of Calamity&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>I have included this film which I created on a family holiday with my cousins when I was around</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>10 years old; this demonstrates a love of filmmaking and storytelling from a young age. As the</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>director I also enjoyed being in charge of my cousins!</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Screenplay Section --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section id="screenplay"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;Screenplay&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="screenplay-card"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;In school we were given the challenge to write a 1-page long screenplay.&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="https://drive.google.com/file/d/1yMnT2whNM-QZbNHNfF2XiItlW_6AKj6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary"&gt;Read "Gone Nuts" (PDF) ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Photography Section --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section id="photography"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;Photography&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="photo-actions"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn"&gt;Follow @Cameraman.Stan ↗&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="contact-sheet" id="contactSheet"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Childhood Projects Section --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section id="childhood-projects"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;Childhood Projects&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="section-subtitle"&gt;I’ve been telling stories since I was a small child in various formats.&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="projects-grid"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="project-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Stone of Calamity&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="project-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Published Poem&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="project-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;TV Tom&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="project-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Comics&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;a href="comics.html" class="btn btn-primary"&gt;View Comics →&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Stanley Woodcock — Film &amp;amp; Photography Portfolio&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Lightbox Modal --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="lightbox" id="lightbox" aria-hidden="true"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="lb-btn lb-close" id="lbClose" aria-label="Close"&gt;×&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous"&gt;‹&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;img id="lbImg" src="" alt="" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="lb-btn lb-next" id="lbNext" aria-label="Next"&gt;›&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("year").textContent = new Date().getFullYear();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Update this list to match the exact filenames in images/photography/</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const PHOTO_FILES = [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-01.jpg", alt: "Photography shot 01" },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-02.jpg", alt: "Photography shot 02" },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-03.jpg", alt: "Photography shot 03" },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-04.jpg", alt: "Photography shot 04" },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-05.jpg", alt: "Photography shot 05" },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{ src: "images/photography/shot-06.jpg", alt: "Photography shot 06" }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const contactSheet = document.getElementById("contactSheet");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const lightbox = document.getElementById("lightbox");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const lbImg = document.getElementById("lbImg");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentIndex = 0;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>PHOTO_FILES.forEach((photo, index) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const frame = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>frame.className = "photo-frame";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const frameNum = String(index + 1).padStart(2, "0");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>frame.innerHTML = `</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;img src="${photo.src}" alt="${photo.alt}" loading="lazy" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="frame-meta"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="frame-num"&gt;#${frameNum}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span&gt;${photo.alt}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>frame.addEventListener("click", () =&gt; openLightbox(index));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>contactSheet.appendChild(frame);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function openLightbox(index) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentIndex = index;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lbImg.src = PHOTO_FILES[currentIndex].src;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lbImg.alt = PHOTO_FILES[currentIndex].alt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lightbox.classList.add("open");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lightbox.setAttribute("aria-hidden", "false");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function closeLightbox() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lightbox.classList.remove("open");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lightbox.setAttribute("aria-hidden", "true");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function step(dir) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentIndex = (currentIndex + dir + PHOTO_FILES.length) % PHOTO_FILES.length;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lbImg.src = PHOTO_FILES[currentIndex].src;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>lbImg.alt = PHOTO_FILES[currentIndex].alt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("lbClose").addEventListener("click", closeLightbox);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("lbPrev").addEventListener("click", (e) =&gt; { e.stopPropagation(); step(-1); });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("lbNext").addEventListener("click", (e) =&gt; { e.stopPropagation(); step(1); });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>lightbox.addEventListener("click", (e) =&gt; { if (e.target === lightbox) closeLightbox(); });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.addEventListener("keydown", (e) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!lightbox.classList.contains("open")) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (e.key === "Escape") closeLightbox();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (e.key === "ArrowLeft") step(-1);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (e.key === "ArrowRight") step(1);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Stanley <span>Woodcock</span></a>
+      <ul class="nav-links">
+        <li><a href="#films">Films</a></li>
+        <li><a href="#screenplay">Screenplay</a></li>
+        <li><a href="#photography">Photography</a></li>
+        <li><a href="#childhood-projects">Childhood Projects</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Film &amp; Photography Portfolio</span>
+      <h1>Stanley Woodcock</h1>
+      <p>
+        I’ve always enjoyed storytelling, throughout my childhood I created dozens of comic books
+        and original characters. Since then, I have continued to explore my love for storytelling
+        through film and photography.
+      </p>
+      <p>
+        This portfolio has a number of clips of films I have been involved in and a screenplay,
+        photography and projects from my childhood.
+      </p>
+      <div class="hero-actions">
+        <a href="#films" class="btn btn-primary">Watch Film Clips</a>
+        <a href="https://www.imdb.com/name/nm18886965/?ref_=ext_shr_lnk" target="_blank" rel="noopener noreferrer" class="btn">IMDb Profile ↗</a>
+        <a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn">@Cameraman.Stan ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Films Section -->
+    <section id="films">
+      <h2 class="section-title">Films &amp; Clips</h2>
+      <p class="section-subtitle">Selected short films, documentary work, and feature film credits.</p>
+
+      <div class="films-grid">
+
+        <!-- Film 1 -->
+        <article class="film-card">
+          <div class="film-header">
+            <div>
+              <div class="film-num">Film 01</div>
+              <h3>Toby’s Way Home</h3>
+            </div>
+          </div>
+          <p>
+            Toby’s Way Home is a short film I wrote for fun in my spare time. After showing it to my
+            A-level film teacher, he told me that I should use it for my coursework. It’s a work in
+            progress with improvements to be made, for this portfolio I’ve cut it down to a few jumpcut sequences.
+          </p>
+          <p>
+            It’s about a boy and a tortoise who have a very close relationship, but one night Toby the
+            tortoise gets stolen by ‘Gadget’ who wants to use Toby’s shell to make products and sell them.
+            He must escape and venture home independently to avoid being killed by Gadget.
+          </p>
+          <div class="roles"><strong>My roles:</strong> Writer, director, camera operator, editor, set design</div>
+          <div class="card-actions">
+            <a href="https://drive.google.com/file/d/1UnOr0bX1ZLVJFi6xGzglYMBlhnQaximy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Jumpcut Sequences ↗</a>
+          </div>
+        </article>
+
+        <!-- Film 2 -->
+        <article class="film-card">
+          <div class="film-header">
+            <div>
+              <div class="film-num">Film 02</div>
+              <h3>The Greene Room</h3>
+            </div>
+          </div>
+          <p>
+            The Greene Room is a short film I made with my friend about a boy in detention for shoving
+            flowers down the toilet, but his teacher (Mr Greene) has forgotten about his anniversary,
+            so he reasons with the boy that he will give him a better grade if he can have some more
+            flowers for him to give to his wife.
+          </p>
+          <div class="roles">
+            <strong>My roles:</strong> Director of photography, actor, and I helped to submit it to
+            <a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer">Windsor Film Festival</a>
+            where it was shown a number of times.
+          </div>
+          <div class="card-actions">
+            <a href="https://drive.google.com/file/d/1o3gISrYO5OnQqMslqvZQkLpSTZtk--0J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Cut Down ↗</a>
+            <a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer" class="btn">Windsor Film Festival ↗</a>
+          </div>
+        </article>
+
+        <!-- Film 3 -->
+        <article class="film-card">
+          <div class="film-header">
+            <div>
+              <div class="film-num">Film 03</div>
+              <h3>Clark Catches Ghosts</h3>
+            </div>
+          </div>
+          <p>
+            Clark Catches Ghosts is a horror feature film about a group of three fame-hungry YouTubers
+            who make fake videos about catching ghosts. When exploring a school at night to film a video
+            they fall out over who gets the most screen time, so they go their separate ways to cool off.
+            One of them realises the school is actually haunted, but Clark doesn’t believe him. Clark has
+            to convince him to leave, whilst they think the third friend is lost but is actually possessed
+            and hunting them down.
+          </p>
+          <div class="roles"><strong>My roles:</strong> Actor; I assisted with lighting, planning and creating shotlists.</div>
+          <div class="card-actions">
+            <a href="https://www.imdb.com/title/tt45326085/?ref_=ttfc_ov_bk&googsrc=ai-uk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">IMDb Overview ↗</a>
+            <span class="status-note">(Link to film currently unavailable)</span>
+          </div>
+        </article>
+
+        <!-- Film 4 -->
+        <article class="film-card">
+          <div class="film-header">
+            <div>
+              <div class="film-num">Film 04</div>
+              <h3>Blind Spots</h3>
+            </div>
+          </div>
+          <p>
+            Blind Spots is a documentary funded by the charity ‘Well Windsor’ about mental health in young
+            people, with the aim of teaching older generations what is different and what they don't understand
+            about mental health in young people today. Five people with experiences in poor mental health have
+            volunteered to tell their story anonymously and confidentially, which has been transcribed and given
+            to five directors (including me) to write and create short films with their own creative vision.
+          </p>
+          <p>
+            <strong>My film:</strong> I am the director of a film about how a person with poor mental health can
+            go without being noticed, and illustrates how school and home environments can prevent someone from
+            speaking up. It’s set from the perspective of the person and their thoughts, using an internal
+            monologue throughout the entire film, incorporating direct quotes from the transcript.
+          </p>
+          <div class="roles"><strong>Status:</strong> All films are currently still in the planning stage. (Transcript is confidential so can’t be shared.)</div>
+          <div class="card-actions">
+            <a href="https://drive.google.com/file/d/1YRXPvVxn6GSyW4MTTp4ey0PI1Vg0Lzd3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read Blind Spots Monologue (PDF) ↗</a>
+          </div>
+        </article>
+
+        <!-- Clip 5 -->
+        <article class="film-card">
+          <div class="film-header">
+            <div>
+              <div class="film-num">Clip 05</div>
+              <h3>Stone of Calamity</h3>
+            </div>
+          </div>
+          <p>
+            I have included this film which I created on a family holiday with my cousins when I was around
+            10 years old; this demonstrates a love of filmmaking and storytelling from a young age. As the
+            director I also enjoyed being in charge of my cousins!
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Screenplay Section -->
+    <section id="screenplay">
+      <h2 class="section-title">Screenplay</h2>
+      <div class="screenplay-card">
+        <p>In school we were given the challenge to write a 1-page long screenplay.</p>
+        <a href="https://drive.google.com/file/d/1yMnT2whNM-QZbNHNfF2XiItlW_6AKj6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read "Gone Nuts" (PDF) ↗</a>
+      </div>
+    </section>
+
+    <!-- Photography Section -->
+    <section id="photography">
+      <h2 class="section-title">Photography</h2>
+      <div class="photo-actions">
+        <a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn">Follow @Cameraman.Stan ↗</a>
+      </div>
+
+      <div class="contact-sheet" id="contactSheet"></div>
+    </section>
+
+    <!-- Childhood Projects Section -->
+    <section id="childhood-projects">
+      <h2 class="section-title">Childhood Projects</h2>
+      <p class="section-subtitle">I’ve been telling stories since I was a small child in various formats.</p>
+
+      <div class="projects-grid">
+        <div class="project-item">
+          <h3>Stone of Calamity</h3>
+        </div>
+        <div class="project-item">
+          <h3>Published Poem</h3>
+        </div>
+        <div class="project-item">
+          <h3>TV Tom</h3>
+        </div>
+        <div class="project-item">
+          <h3>Comics</h3>
+          <a href="comics.html" class="btn btn-primary">View Comics →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Stanley Woodcock — Film &amp; Photography Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Update this list to match the exact filenames in images/photography/
+    const PHOTO_FILES = [
+      { src: "images/photography/shot-01.jpg", alt: "Photography shot 01" },
+      { src: "images/photography/shot-02.jpg", alt: "Photography shot 02" },
+      { src: "images/photography/shot-03.jpg", alt: "Photography shot 03" },
+      { src: "images/photography/shot-04.jpg", alt: "Photography shot 04" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 05" },
+      { src: "images/photography/shot-06.jpg", alt: "Photography shot 06" }
+    ];
+
+    const contactSheet = document.getElementById("contactSheet");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    let currentIndex = 0;
+
+    PHOTO_FILES.forEach((photo, index) => {
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+      const frameNum = String(index + 1).padStart(2, "0");
+      frame.innerHTML = `
+        <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+        <div class="frame-meta">
+          <span class="frame-num">#${frameNum}</span>
+          <span>${photo.alt}</span>
+        </div>
+      `;
+      frame.addEventListener("click", () => openLightbox(index));
+      contactSheet.appendChild(frame);
+    });
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lbImg.src = PHOTO_FILES[currentIndex].src;
+      lbImg.alt = PHOTO_FILES[currentIndex].alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    function step(dir) {
+      currentIndex = (currentIndex + dir + PHOTO_FILES.length) % PHOTO_FILES.length;
+      lbImg.src = PHOTO_FILES[currentIndex].src;
+      lbImg.alt = PHOTO_FILES[currentIndex].alt;
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
+    document.getElementById("lbNext").addEventListener("click", (e) => { e.stopPropagation(); step(1); });
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+  </script>
+
 </body>
 </html>
