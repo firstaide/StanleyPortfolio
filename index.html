@@ -98,6 +98,31 @@
       padding: 5.5rem 0 4.5rem;
       border-bottom: 1px solid var(--border);
     }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .hero-photo {
+      flex-shrink: 0;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: #000;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .eyebrow {
       display: inline-block;
       color: var(--accent);
@@ -210,11 +235,6 @@
       gap: 0.65rem;
       margin-top: 0.25rem;
     }
-    .status-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-style: italic;
-    }
 
     /* Screenplay Card */
     .screenplay-card {
@@ -271,21 +291,22 @@
     /* Childhood Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
       margin-top: 1.25rem;
     }
     .project-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
-    .project-item h3 { font-size: 1.05rem; font-weight: 600; }
+    .project-item h3 { font-size: 1.15rem; font-weight: 600; }
+    .project-item p { color: #d5d5dd; font-size: 0.94rem; }
 
     /* Footer */
     footer {
@@ -334,6 +355,18 @@
     .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
 
+    @media (max-width: 760px) {
+      .hero-grid {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1.75rem;
+      }
+      .hero-photo {
+        width: 170px;
+        height: 170px;
+      }
+    }
+
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .hero { padding: 3.5rem 0 3rem; }
@@ -357,21 +390,29 @@
 
   <header class="hero">
     <div class="container">
-      <span class="eyebrow">Film &amp; Photography Portfolio</span>
-      <h1>Stanley Woodcock</h1>
-      <p>
-        I’ve always enjoyed storytelling, throughout my childhood I created dozens of comic books
-        and original characters. Since then, I have continued to explore my love for storytelling
-        through film and photography.
-      </p>
-      <p>
-        This portfolio has a number of clips of films I have been involved in and a screenplay,
-        photography and projects from my childhood.
-      </p>
-      <div class="hero-actions">
-        <a href="#films" class="btn btn-primary">Watch Film Clips</a>
-        <a href="https://www.imdb.com/name/nm18886965/?ref_=ext_shr_lnk" target="_blank" rel="noopener noreferrer" class="btn">IMDb Profile ↗</a>
-        <a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn">@Cameraman.Stan ↗</a>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Film &amp; Photography Portfolio</span>
+          <h1>Stanley Woodcock</h1>
+          <p>
+            I’ve always enjoyed storytelling, throughout my childhood I created dozens of comic books
+            and original characters. Since then, I have continued to explore my love for storytelling
+            through film and photography.
+          </p>
+          <p>
+            This portfolio has a number of clips of films I have been involved in and a screen play,
+            photography and projects from my childhood.
+          </p>
+          <div class="hero-actions">
+            <a href="https://drive.google.com/file/d/1WEODh0xj2P9pgS9fYYdMaUbCqJCvgmb2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Show Reel ↗</a>
+            <a href="#films" class="btn">Watch Film Clips</a>
+            <a href="https://www.imdb.com/name/nm18886965/?ref_=ext_shr_lnk" target="_blank" rel="noopener noreferrer" class="btn">IMDb Profile ↗</a>
+            <a href="https://www.instagram.com/cameraman.stan?gwpx=b2NuaXlyamFrbGQ0" target="_blank" rel="noopener noreferrer" class="btn">@Cameraman.Stan ↗</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="images/SW profile.jpg" alt="Stanley Woodcock looking through an Olympus OM-D camera" />
+        </div>
       </div>
     </div>
   </header>
@@ -381,7 +422,7 @@
     <!-- Films Section -->
     <section id="films">
       <h2 class="section-title">Films &amp; Clips</h2>
-      <p class="section-subtitle">Selected short films and documentary work.</p>
+      <p class="section-subtitle">Selected short films, documentary work, and feature film credits.</p>
 
       <div class="films-grid">
 
@@ -395,13 +436,13 @@
           </div>
           <p>
             Toby’s Way Home is a short film I wrote for fun in my spare time. After showing it to my
-            A-level film teacher, he told me that I should use it for my coursework. It’s a work in
+            A-level film teacher, he told me that I should use it for my course work. It’s a work in
             progress with improvements to be made, for this portfolio I’ve cut it down to a few jumpcut sequences.
           </p>
           <p>
             It’s about a boy and a tortoise who have a very close relationship, but one night Toby the
             tortoise gets stolen by ‘Gadget’ who wants to use Toby’s shell to make products and sell them.
-            He must escape and venture home independently to avoid being killed by Gadget.
+            He must escape and venture home independently to avoid being killed by gadget.
           </p>
           <div class="roles"><strong>My roles:</strong> Writer, director, camera operator, editor, set design</div>
           <div class="card-actions">
@@ -420,13 +461,11 @@
           <p>
             The Greene Room is a short film I made with my friend about a boy in detention for shoving
             flowers down the toilet, but his teacher (Mr Greene) has forgotten about his anniversary,
-            so he reasons with the boy that he will give him a better grade if he can have some more
-            flowers for him to give to his wife.
+            so he reasons with the boy, that he will give him a better grade if he can have some more
+            flowers for him to give to his wife. Please see the link for a few key sequences jumpcut together.
           </p>
           <div class="roles">
-            <strong>My roles:</strong> Director of photography, actor, and I helped to submit it to
-            <a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer">Windsor Film Festival</a>
-            where it was shown a number of times.
+            <strong>My roles:</strong> Director of photography, actor, and I helped to submit it to ‘<a href="https://www.noticeproductions.org.uk/film-festival" target="_blank" rel="noopener noreferrer">Windsor film festival</a>’ where it was shown a number of times.
           </div>
           <div class="card-actions">
             <a href="https://drive.google.com/file/d/1o3gISrYO5OnQqMslqvZQkLpSTZtk--0J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Cut Down ↗</a>
@@ -443,17 +482,17 @@
             </div>
           </div>
           <p>
-            Clark Catches Ghosts is a horror feature film about a group of three fame-hungry YouTubers
+            Clark Catches Ghosts is a horror feature film about a group of three fame-hungry youtubers
             who make fake videos about catching ghosts. When exploring a school at night to film a video
             they fall out over who gets the most screen time, so they go their separate ways to cool off.
             One of them realises the school is actually haunted, but Clark doesn’t believe him. Clark has
-            to convince him to leave, whilst they think the third friend is lost but is actually possessed
-            and hunting them down.
+            to convince him to leave, they think the third friend is lost but he actually possessed and
+            hunting them down.
           </p>
-          <div class="roles"><strong>My roles:</strong> Actor; I assisted with lighting, planning and creating shotlists.</div>
+          <div class="roles"><strong>My roles:</strong> Actor; I assisted with lighting, planning, set design and creating shotlists.</div>
           <div class="card-actions">
-            <a href="https://www.imdb.com/title/tt45326085/?ref_=ttfc_ov_bk&googsrc=ai-uk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">IMDb Overview ↗</a>
-            <span class="status-note">(Link to film currently unavailable)</span>
+            <a href="https://drive.google.com/file/d/1y8Ri0RSTQQXmAGCEZwZdUfplJ7aqF_9S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Jumpcut Sequence ↗</a>
+            <a href="https://www.imdb.com/title/tt45326085/?ref_=ttfc_ov_bk&googsrc=ai-uk" target="_blank" rel="noopener noreferrer" class="btn">IMDb Overview ↗</a>
           </div>
         </article>
 
@@ -467,20 +506,24 @@
           </div>
           <p>
             Blind Spots is a documentary funded by the charity ‘Well Windsor’ about mental health in young
-            people, with the aim of teaching older generations what is different and what they don't understand
-            about mental health in young people today. Five people with experiences in poor mental health have
-            volunteered to tell their story anonymously and confidentially, which has been transcribed and given
-            to five directors (including me) to write and create short films with their own creative vision.
+            people, with the aim of illustrating what is misunderstood about mental health in young people
+            and what has changed regarding mental health over the last few generations. Five people with
+            experiences in poor mental health have volunteered to tell their story anonymously and confidentially,
+            which has been transcripted and given to five directors (including me) to write and create short
+            films with their own creative vision. These short films will be shown within the documentary as
+            well as interviews with the directors, actors, and people of various age groups.
           </p>
           <p>
             <strong>My film:</strong> I am the director of a film about how a person with poor mental health can
             go without being noticed, and illustrates how school and home environments can prevent someone from
             speaking up. It’s set from the perspective of the person and their thoughts, using an internal
-            monologue throughout the entire film, incorporating direct quotes from the transcript.
+            monologue throughout the entire film. For the monologue I used many direct quotes from the transcript
+            to show my interpretation of a true story.
           </p>
           <div class="roles"><strong>Status:</strong> All films are currently still in the planning stage. (Transcript is confidential so can’t be shared.)</div>
           <div class="card-actions">
             <a href="https://drive.google.com/file/d/1YRXPvVxn6GSyW4MTTp4ey0PI1Vg0Lzd3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read Blind Spots Monologue (PDF) ↗</a>
+            <a href="https://drive.google.com/drive/folders/15-AUoNsWd7W43bg8RCky0___fWxkZj3r?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn">Blind Spots Voice Over ↗</a>
           </div>
         </article>
 
@@ -493,10 +536,15 @@
             </div>
           </div>
           <p>
-            I have included this film which I created on a family holiday with my cousins when I was around
-            10 years old; this demonstrates a love of filmmaking and storytelling from a young age. As the
-            director I also enjoyed being in charge of my cousins!
+            Stone of calamity is a film I made with my cousins when I was 10. I’ve decided to include it
+            because it shows me expressing my love for story telling from a young age as well as exploring
+            different film techniques such as montage, cross cutting, and using editing to create illusions
+            like falling off the cliff.
           </p>
+          <div class="roles"><strong>My roles:</strong> Writer, director, actor, editor, camera operator</div>
+          <div class="card-actions">
+            <a href="https://drive.google.com/file/d/1BiWMZTuK7MM0iECKp2QGPNYSTVwmenA2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Clips ↗</a>
+          </div>
         </article>
 
       </div>
@@ -506,7 +554,12 @@
     <section id="screenplay">
       <h2 class="section-title">Screenplay</h2>
       <div class="screenplay-card">
-        <p>In school we were given the challenge to write a 1-page long screenplay.</p>
+        <p>
+          In school we were given the challenge to write a 1 page long screenplay. I enjoyed this task
+          as it meant I had to use my imagination to create characters, an environment and a story that
+          was limited by a narrative that had to be very short. The story needed to be simple but still
+          have enough depth to be meaningful/ entertaining.
+        </p>
         <a href="https://drive.google.com/file/d/1yMnT2whNM-QZbNHNfF2XiItlW_6AKj6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read "Gone Nuts" (PDF) ↗</a>
       </div>
     </section>
@@ -528,16 +581,25 @@
 
       <div class="projects-grid">
         <div class="project-item">
-          <h3>Stone of Calamity</h3>
+          <div>
+            <h3>Poetry</h3>
+            <p>
+              At age 11 I entered the 2022 ‘Empowered’ young writers competition for poetry, I wrote about
+              my Grandmother’s dog who has passed away. My poem got published in the ‘Empowered’ book and
+              I still enjoy poetry today.
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1Il9SzyBdSe9EBY0yvaQTBy6wr0NopQnC?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn">View Empowered Poem ↗</a>
         </div>
         <div class="project-item">
-          <h3>Published Poem</h3>
-        </div>
-        <div class="project-item">
-          <h3>TV Tom</h3>
-        </div>
-        <div class="project-item">
-          <h3>Comics</h3>
+          <div>
+            <h3>Comic books</h3>
+            <p>
+              From ages 9 - 11 I wrote many comic books in my spare time, I loved to create my own
+              characters and give them a story of how they came to be. My personal favorites are TV Tom
+              and Porktapuss.
+            </p>
+          </div>
           <a href="comics.html" class="btn btn-primary">View Comics →</a>
         </div>
       </div>
@@ -570,18 +632,18 @@
       { src: "images/photography/shot-04.jpg", alt: "Photography shot 04" },
       { src: "images/photography/shot-05.jpg", alt: "Photography shot 05" },
       { src: "images/photography/shot-06.jpg", alt: "Photography shot 06" },
-      { src: "images/photography/shot-07.jpg", alt: "Photography shot 07" },
-      { src: "images/photography/shot-08.jpg", alt: "Photography shot 08" },
-      { src: "images/photography/shot-09.jpg", alt: "Photography shot 09" },
-      { src: "images/photography/shot-10.jpg", alt: "Photography shot 10" },
-      { src: "images/photography/shot-11.jpg", alt: "Photography shot 11" },
-      { src: "images/photography/shot-12.jpg", alt: "Photography shot 12" },
-      { src: "images/photography/shot-13.jpg", alt: "Photography shot 13" },
-      { src: "images/photography/shot-14.jpg", alt: "Photography shot 14" },
-      { src: "images/photography/shot-15.jpg", alt: "Photography shot 15" },
-      { src: "images/photography/shot-16.jpg", alt: "Photography shot 16" },
-      { src: "images/photography/shot-17.jpg", alt: "Photography shot 17" },
-      { src: "images/photography/shot-18.jpg", alt: "Photography shot 18" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 07" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 08" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 09" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 10" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 11" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 12" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 13" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 14" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 15" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 16" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 17" },
+      { src: "images/photography/shot-05.jpg", alt: "Photography shot 18" }
     ];
 
     const contactSheet = document.getElementById("contactSheet");
